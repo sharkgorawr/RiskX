@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>RiskX ELS 탐구 노트 | 조건을 따라가며 이해하기</title>
+    <meta
+      name="description"
+      content="중고등학생도 이해할 수 있게 ELS의 구조, 수익 조건, 손실 가능성, 상환 방식을 설명하는 웹사이트"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="workbook">
+      <aside class="side-rail" aria-label="ELS 탐구 노트 목차">
+        <a class="rail-brand" href="#top">
+          <span>RiskX</span>
+          <strong>ELS 탐구 노트</strong>
+        </a>
+        <nav class="rail-nav">
+          <a href="#chapter-1">01 한눈에 보기</a>
+          <a href="#chapter-2">02 가격 실험</a>
+          <a href="#chapter-3">03 비교와 점검</a>
+          <a href="#chapter-4">04 궁금증 정리</a>
+        </nav>
+        <button id="printBtn" class="print-button" type="button">인쇄</button>
+        <p class="rail-note">
+          핵심 질문: “수익률이 얼마지?”와 “어떤 조건이면 손실이지?”를 같이 보기
+        </p>
+      </aside>
+
+      <div class="page-stack" id="top">
+        <section class="hero-sheet">
+          <div class="hero-copy">
+            <p class="kicker">ELS STRUCTURED PRODUCT NOTE</p>
+            <h1>ELS는 조건을 이해하고 선택하는 상품이다</h1>
+            <p>
+              ELS는 이름부터 어렵지만, 핵심은 단순합니다.
+              “가격이 약속한 선 위에 있으면 수익을 받을 수 있고, 크게 떨어지면 손실도 생길 수 있다”입니다.
+              이 노트는 장점과 주의할 점을 같이 보면서 조건표를 차근차근 읽도록 만들었습니다.
+            </p>
+          </div>
+          <div class="hero-card" aria-label="ELS 핵심 결론">
+            <span class="stamp">조건 확인</span>
+            <h2>한 문장 결론</h2>
+            <p>
+              ELS는 기준이 되는 주가나 지수가 약속한 조건을 만족하면 수익 기회를 주지만,
+              조건을 벗어나면 내가 넣은 돈이 줄어들 수 있어 상담과 확인이 중요한 투자상품입니다.
+            </p>
+          </div>
+        </section>
+
+        <section id="chapter-1" class="chapter chapter-map">
+          <header class="chapter-header">
+            <span class="chapter-num">01</span>
+            <div>
+              <h2>파생상품부터 ELS까지 한눈에 보기</h2>
+              <p>ELS를 이해하려면 먼저 파생상품이 무엇인지 알아야 합니다. 어렵게 외우기보다 “무엇을 기준으로 약속하는 상품인가?”를 보면 됩니다.</p>
+            </div>
+          </header>
+
+          <div class="plain-box derivative-intro">
+            <h3>파생상품이란?</h3>
+            <p>
+              파생상품은 주식, 주가지수, 금리, 환율처럼 기준이 되는 자산의 가격 변화에서 가치가 나오는 금융상품입니다.
+              쉽게 말하면 “지금 물건을 바로 사고파는 것”이 아니라 “미래 가격이나 조건을 미리 약속하는 상품”에 가깝습니다.
+            </p>
+          </div>
+
+          <div class="compare-board derivative-board" aria-label="선물 옵션 ELS 차이 비교">
+            <article>
+              <h3>선물</h3>
+              <p>미래의 정해진 날에 어떤 자산을 정해진 가격으로 사고팔기로 약속하는 상품입니다.</p>
+              <ul>
+                <li>핵심: 미래 가격 약속</li>
+                <li>예시: 3개월 뒤 지수를 정해진 가격에 거래</li>
+                <li>특징: 가격이 예상과 반대로 움직이면 손실 가능</li>
+              </ul>
+            </article>
+            <article>
+              <h3>옵션</h3>
+              <p>정해진 가격에 사거나 팔 수 있는 권리를 거래하는 상품입니다.</p>
+              <ul>
+                <li>핵심: 살 권리 또는 팔 권리</li>
+                <li>예시: 특정 가격에 주식을 살 수 있는 권리</li>
+                <li>특징: 권리의 가격과 조건을 이해해야 함</li>
+              </ul>
+            </article>
+            <article class="focus">
+              <h3>ELS</h3>
+              <p>주가지수나 주식 가격이 정해진 조건을 만족하는지에 따라 수익과 상환 결과가 달라지는 구조화상품입니다.</p>
+              <ul>
+                <li>핵심: 조건표와 상환 기준</li>
+                <li>예시: 6개월마다 기준선 위인지 확인</li>
+                <li>특징: 조건을 벗어나면 원금 손실 가능</li>
+              </ul>
+            </article>
+          </div>
+
+          <div class="plain-box">
+            <h3>선물·옵션과 ELS의 가장 큰 차이</h3>
+            <p>
+              선물과 옵션은 가격 변화를 직접 거래하는 성격이 강하고, ELS는 여러 조건을 묶어 “언제 수익을 주고 언제 손실이 생기는지”를 정해 둔 상품입니다.
+              그래서 ELS는 이름보다 조건표를 읽는 것이 더 중요합니다.
+            </p>
+          </div>
+
+          <header class="subchapter-header">
+            <h2>ELS를 세 장면으로 보면 쉽다</h2>
+            <p>용어를 먼저 외우지 않아도 됩니다. 수익이 나는 흐름과 조심해야 할 흐름을 같이 보면 큰 그림이 보입니다.</p>
+          </header>
+
+          <div class="scene-grid">
+            <article class="scene-card">
+              <span class="scene-label">장면 A</span>
+              <h3>가격 기준을 정한다</h3>
+              <p>처음 가격을 100으로 정합니다. 이후에는 “지금 가격이 100에 비해 얼마나 내려갔나?”를 봅니다.</p>
+            </article>
+            <article class="scene-card">
+              <span class="scene-label">장면 B</span>
+              <h3>중간 평가일에 확인한다</h3>
+              <p>6개월마다 가격을 확인합니다. 기준선보다 높으면 일찍 끝나고, 원금과 수익을 받을 수 있습니다.</p>
+            </article>
+            <article class="scene-card danger">
+              <span class="scene-label">장면 C</span>
+              <h3>크게 떨어지면 조건을 다시 본다</h3>
+              <p>가격이 많이 떨어지고 마지막에도 회복하지 못하면 손실이 날 수 있으므로 조건표를 다시 확인해야 합니다.</p>
+            </article>
+          </div>
+
+          <div class="comic-strip" aria-label="ELS 진행 흐름">
+            <div><strong>가입</strong><span>시작 가격 100</span></div>
+            <div><strong>평가</strong><span>기준선 확인</span></div>
+            <div><strong>성공</strong><span>원금 + 쿠폰</span></div>
+            <div><strong>대기</strong><span>다음 평가일</span></div>
+            <div><strong>만기</strong><span>마지막 판단</span></div>
+            <div><strong>점검</strong><span>손실 가능성</span></div>
+          </div>
+
+          <div class="plain-box">
+            <h3>쉬운 비유</h3>
+            <p>
+              “시험 평균이 기준점 이상이면 보너스를 받지만, 점수가 크게 떨어지고 마지막에도
+              회복하지 못하면 벌점이 생길 수 있는 약속”과 비슷합니다. 중요한 것은 보너스와 벌점을 같은 표에서 함께 읽는 것입니다.
+            </p>
+          </div>
+
+          <div class="real-example">
+            <div class="example-title">
+              <span>실제 상황 예시</span>
+              <h3>민지가 ELS에 100만원을 넣었다면?</h3>
+            </div>
+            <div class="example-flow">
+              <article>
+                <strong>처음</strong>
+                <p>민지는 “연 6% 수익 가능”이라는 말을 보고 ELS에 관심이 생깁니다. 예금보다 높은 수익 기회가 있어 보입니다.</p>
+              </article>
+              <article>
+                <strong>같이 확인할 것</strong>
+                <p>다만 이 수익은 무조건 받는 이자가 아닙니다. 주가지수가 기준선 위에 있어야 받을 수 있습니다.</p>
+              </article>
+              <article>
+                <strong>조건을 맞춘 경우</strong>
+                <p>6개월 뒤 가격이 기준선보다 높으면, 민지는 원금과 약속된 수익을 받고 끝날 수 있습니다.</p>
+              </article>
+              <article class="bad-case">
+                <strong>조건을 못 맞춘 경우</strong>
+                <p>가격이 크게 떨어지고 마지막에도 회복하지 못하면, 100만원보다 적게 돌려받을 수 있습니다.</p>
+              </article>
+            </div>
+            <p class="example-bottom">
+              그래서 민지는 “수익률이 높다”만 보지 않고 “어떤 조건이면 수익이고, 어떤 조건이면 손실인가”를 함께 확인해야 합니다.
+            </p>
+          </div>
+        </section>
+
+        <section id="chapter-2" class="chapter lab-chapter">
+          <header class="chapter-header">
+            <span class="chapter-num">02</span>
+            <div>
+              <h2>가격을 움직여서 결과를 확인하기</h2>
+              <p>슬라이더를 움직여 보세요. 가격이 기준선을 넘는지, 많이 떨어졌는지에 따라 수익 가능성과 손실 가능성이 달라집니다.</p>
+            </div>
+          </header>
+
+          <div class="simulator-grid">
+            <form class="control-panel" aria-label="ELS 가격 입력">
+              <div class="terms-box">
+                <h3>실험 조건</h3>
+                <ul>
+                  <li>시작 가격: 100</li>
+                  <li>일찍 끝나는 기준: 6개월 90, 12개월 85, 18개월 80</li>
+                  <li>마지막 기준: 75</li>
+                  <li>위험선: 60</li>
+                  <li>조건을 맞히면 받는 수익 예시: 연 6%</li>
+                </ul>
+              </div>
+
+              <label for="price6">6개월 가격 <strong><span id="price6Value">88</span></strong></label>
+              <input id="price6" class="price-input" type="range" min="35" max="125" value="88" />
+
+              <label for="price12">12개월 가격 <strong><span id="price12Value">82</span></strong></label>
+              <input id="price12" class="price-input" type="range" min="35" max="125" value="82" />
+
+              <label for="price18">18개월 가격 <strong><span id="price18Value">72</span></strong></label>
+              <input id="price18" class="price-input" type="range" min="35" max="125" value="72" />
+
+              <label for="priceMaturity">만기 가격 <strong><span id="priceMaturityValue">68</span></strong></label>
+              <input id="priceMaturity" class="price-input" type="range" min="35" max="125" value="68" />
+            </form>
+
+            <div class="result-panel" aria-live="polite">
+              <div class="event-chart" aria-label="평가일별 가격 그래프">
+                <div class="event-row">
+                  <span>6개월</span>
+                  <div class="bar-bg" style="--standard: 90%"><span id="bar6" class="bar-fill"></span></div>
+                  <b>기준 90</b>
+                </div>
+                <div class="event-row">
+                  <span>12개월</span>
+                  <div class="bar-bg" style="--standard: 85%"><span id="bar12" class="bar-fill"></span></div>
+                  <b>기준 85</b>
+                </div>
+                <div class="event-row">
+                  <span>18개월</span>
+                  <div class="bar-bg" style="--standard: 80%"><span id="bar18" class="bar-fill"></span></div>
+                  <b>기준 80</b>
+                </div>
+                <div class="event-row">
+                  <span>만기</span>
+                  <div class="bar-bg" style="--standard: 75%"><span id="barMaturity" class="bar-fill"></span></div>
+                  <b>기준 75</b>
+                </div>
+              </div>
+
+              <div class="threshold-note">
+                <span>일찍 끝나는 기준: 90 → 85 → 80</span>
+                <span>마지막 기준: 75</span>
+                <span>위험선: 60</span>
+              </div>
+
+              <div id="resultBadge" class="result-badge">손실 가능성 점검</div>
+              <h3 id="resultTitle">위험선 아래로 내려갔고, 마지막 기준도 충족하지 못했습니다</h3>
+              <p id="resultText">
+                투자 기간 중 가격이 60 이하로 내려갔고, 만기 가격도 75보다 낮습니다.
+                이 예시에서는 원금 손실 가능성이 있어 조건을 더 자세히 봐야 합니다.
+              </p>
+              <p id="lossText" class="loss-text">예상 상환액: 원금의 68%</p>
+            </div>
+          </div>
+        </section>
+
+        <section id="chapter-3" class="chapter">
+          <header class="chapter-header">
+            <span class="chapter-num">03</span>
+            <div>
+              <h2>예금, ELS, ETF는 어떻게 다를까?</h2>
+              <p>세 상품은 모두 돈과 관련되어 있지만, 돈을 버는 방식과 감수하는 위험이 다릅니다.</p>
+            </div>
+          </header>
+
+          <div class="compare-board">
+            <article>
+              <h3>예금·적금</h3>
+              <p>은행에 돈을 맡기고 정해진 이자를 받는 방식입니다. 안정성이 중요한 사람에게 맞습니다.</p>
+              <ul>
+                <li>수익: 약정 이자</li>
+                <li>위험: 낮은 편</li>
+                <li>확인: 금리, 만기, 중도해지</li>
+              </ul>
+            </article>
+            <article class="focus">
+              <h3>ELS</h3>
+              <p>조건을 맞히면 정해진 쿠폰을 받을 수 있지만, 조건을 벗어나면 손실이 날 수 있습니다.</p>
+              <ul>
+                <li>수익: 조건 충족 시 쿠폰</li>
+                <li>위험: 원금 손실 가능</li>
+                <li>확인: 기초자산, 녹인, 만기</li>
+              </ul>
+            </article>
+            <article>
+              <h3>ETF</h3>
+              <p>여러 주식이나 지수를 묶어서 사고파는 투자상품입니다. 가격이 오르거나 내릴 수 있습니다.</p>
+              <ul>
+                <li>수익: 시장 가격 변화</li>
+                <li>위험: 가격 하락 가능</li>
+                <li>확인: 추종 지수, 수수료</li>
+              </ul>
+            </article>
+          </div>
+
+          <div class="risk-check-layout">
+            <div class="risk-list">
+              <article><h3>원금손실 가능성</h3><p>가격이 많이 떨어지면 내가 넣은 돈보다 적게 받을 수 있습니다.</p></article>
+              <article><h3>예금자보호 제외</h3><p>투자 결과로 생긴 손실은 예금처럼 보호받지 못합니다.</p></article>
+              <article><h3>중도해지 조건</h3><p>중간에 팔면 시장 가격에 따라 생각보다 낮은 가격에 팔 수 있습니다.</p></article>
+              <article><h3>발행사 신용도</h3><p>상품을 만든 금융회사가 약속을 지킬 수 있는지도 함께 봐야 합니다.</p></article>
+            </div>
+
+            <div class="checklist">
+              <label><input type="checkbox" /> 이 상품이 예금이 아니라 투자상품이라는 것을 안다.</label>
+              <label><input type="checkbox" /> 조건에 따라 원금 손실이 생길 수 있다는 것을 안다.</label>
+              <label><input type="checkbox" /> 어떤 주가나 지수를 기준으로 보는지 안다.</label>
+              <label><input type="checkbox" /> 언제 일찍 끝날 수 있는지 기준을 확인했다.</label>
+              <label><input type="checkbox" /> 가격이 어느 정도 떨어지면 손실 가능성이 커지는지 확인했다.</label>
+              <label><input type="checkbox" /> 마지막 날 기준을 못 넘으면 어떻게 되는지 확인했다.</label>
+              <label><input type="checkbox" /> 중간에 팔 때 손해가 날 수 있다는 것을 안다.</label>
+            </div>
+          </div>
+        </section>
+
+        <section id="chapter-4" class="chapter">
+          <header class="chapter-header">
+            <span class="chapter-num">04</span>
+            <div>
+              <h2>읽고 나면 헷갈리기 쉬운 것들</h2>
+              <p>ELS를 처음 배울 때 자주 헷갈리는 말들을 쉬운 문장으로 다시 정리했습니다.</p>
+            </div>
+          </header>
+
+          <div class="term-grid">
+            <article><h3>기초자산</h3><p>결과를 판단할 기준입니다. 예를 들면 주가지수나 특정 주식입니다.</p></article>
+            <article><h3>조기상환</h3><p>중간에 조건을 맞혀서 상품이 일찍 끝나는 것입니다.</p></article>
+            <article><h3>녹인</h3><p>가격이 많이 떨어져 손실 여부를 더 꼼꼼히 봐야 하는 구간에 들어가는 것입니다.</p></article>
+            <article><h3>쿠폰</h3><p>조건을 맞혔을 때 받는 수익입니다. 무조건 받는 이자는 아닙니다.</p></article>
+          </div>
+
+          <div class="qa-list">
+            <details open>
+              <summary>ELS는 예금이랑 같은 건가요?</summary>
+              <p>아니요. ELS는 예금이 아니라 투자상품입니다. 그래서 원금과 이자를 무조건 받는 상품이 아닙니다.</p>
+            </details>
+            <details>
+              <summary>왜 내가 넣은 돈이 줄어들 수 있나요?</summary>
+              <p>기준이 되는 가격이 많이 떨어지고, 마지막에도 회복하지 못하면 약속한 조건을 못 맞히기 때문입니다.</p>
+            </details>
+            <details>
+              <summary>수익률이 높으면 무조건 좋은 거 아닌가요?</summary>
+              <p>그 수익률은 조건을 맞혔을 때 받을 수 있습니다. 그래서 수익 조건과 손실 조건을 같이 봐야 합니다.</p>
+            </details>
+            <details>
+              <summary>ELS를 볼 때 제일 먼저 봐야 할 것은?</summary>
+              <p>무엇을 기준으로 보는지, 언제 수익이 확정되는지, 가격이 얼마나 떨어지면 손실 가능성이 생기는지 함께 봐야 합니다.</p>
+            </details>
+          </div>
+
+          <div class="quiz-list">
+            <article class="quiz-card" data-answer="x">
+              <h3>ELS에 적힌 수익률은 예금 이자처럼 무조건 받을 수 있다.</h3>
+              <div class="quiz-actions">
+                <button type="button" data-choice="o">O</button>
+                <button type="button" data-choice="x">X</button>
+              </div>
+              <p class="feedback">정답은 X. 조건을 맞혀야 받을 수 있는 수익입니다.</p>
+            </article>
+            <article class="quiz-card" data-answer="x">
+              <h3>ELS에서 손실이 나면 예금자보호로 돌려받을 수 있다.</h3>
+              <div class="quiz-actions">
+                <button type="button" data-choice="o">O</button>
+                <button type="button" data-choice="x">X</button>
+              </div>
+              <p class="feedback">정답은 X. 투자 손실은 예금자보호 대상이 아닙니다.</p>
+            </article>
+            <article class="quiz-card" data-answer="o">
+              <h3>ELS를 볼 때는 기준 자산, 일찍 끝나는 조건, 손실 위험선을 확인해야 한다.</h3>
+              <div class="quiz-actions">
+                <button type="button" data-choice="o">O</button>
+                <button type="button" data-choice="x">X</button>
+              </div>
+              <p class="feedback">정답은 O. 이 조건들이 수익과 손실을 가르는 핵심입니다.</p>
+            </article>
+          </div>
+
+          <section class="source-box verify-box">
+            <h3>AI 활용 및 검증 흔적</h3>
+            <p>
+              이 사이트는 AI에게 ELS의 기본 구조, 예금과의 차이, 퀴즈 문장, 화면 구성을 물어본 뒤
+              그대로 복사하지 않고 과제 기준에 맞게 다시 고쳤습니다.
+            </p>
+            <ul>
+              <li>AI 답변에서 어려운 표현은 고등학생이 읽기 쉬운 말로 바꾸었습니다.</li>
+              <li>ELS를 안전한 예금처럼 오해할 수 있는 문장은 원금 손실 가능성이 보이도록 수정했습니다.</li>
+              <li>금융감독원, 예금보험공사, 금융투자협회 같은 외부 자료를 확인해 예금자보호와 투자상품 설명을 점검했습니다.</li>
+              <li>시뮬레이터는 실제 상품 추천이 아니라, 조건에 따라 결과가 달라진다는 점을 보여주는 단순 예시로 만들었습니다.</li>
+            </ul>
+          </section>
+
+          <section class="source-box" id="sources">
+            <h3>참고 출처</h3>
+            <ul>
+              <li><a href="https://www.investor.gov/introduction-investing/investing-basics/investment-products/structured-notes-principal-protection" target="_blank" rel="noreferrer">Investor.gov, Structured Notes with Principal Protection</a></li>
+              <li><a href="https://www.fss.or.kr/fss/main/main.do" target="_blank" rel="noreferrer">금융감독원 공식 홈페이지</a></li>
+              <li><a href="https://www.krx.co.kr" target="_blank" rel="noreferrer">한국거래소 공식 홈페이지</a></li>
+              <li><a href="https://www.kdic.or.kr" target="_blank" rel="noreferrer">예금보험공사, 예금자보호제도 안내</a></li>
+              <li><a href="https://www.kofia.or.kr" target="_blank" rel="noreferrer">금융투자협회 공식 홈페이지</a></li>
+              <li><a href="https://www.law.go.kr" target="_blank" rel="noreferrer">국가법령정보센터, 자본시장과 금융투자업에 관한 법률</a></li>
+            </ul>
+          </section>
+        </section>
+      </div>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
