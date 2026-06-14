@@ -34,6 +34,10 @@ const resultBadge = document.querySelector("#resultBadge");
 const resultTitle = document.querySelector("#resultTitle");
 const resultText = document.querySelector("#resultText");
 const lossText = document.querySelector("#lossText");
+const checklistInputs = document.querySelectorAll(".checklist input");
+const checkCount = document.querySelector("#checkCount");
+const checkAdviceTitle = document.querySelector("#checkAdviceTitle");
+const checkAdviceText = document.querySelector("#checkAdviceText");
 
 function clampBar(value) {
   return Math.max(0, Math.min(100, Number(value)));
@@ -122,6 +126,32 @@ Object.values(priceInputs).forEach((input) => {
   input.addEventListener("input", updateSimulator);
 });
 
+function updateChecklistAdvice() {
+  const total = checklistInputs.length;
+  const checked = [...checklistInputs].filter((input) => input.checked).length;
+
+  checkCount.textContent = `${checked}/${total} 확인`;
+
+  if (checked <= 2) {
+    checkAdviceTitle.textContent = "아직은 상품 설명서를 더 봐야 합니다";
+    checkAdviceText.textContent = "ELS는 수익률보다 조건을 먼저 봐야 합니다. 예금이 아니라는 점, 원금 손실 가능성, 기준 가격부터 다시 확인해 보세요.";
+    return;
+  }
+
+  if (checked <= 5) {
+    checkAdviceTitle.textContent = "기본 구조는 이해하기 시작했습니다";
+    checkAdviceText.textContent = "좋아요. 이제 조기상환 기준, 손실 가능성이 커지는 가격, 만기 조건까지 이어서 확인하면 더 안전하게 판단할 수 있습니다.";
+    return;
+  }
+
+  checkAdviceTitle.textContent = "조건을 꽤 꼼꼼히 확인했습니다";
+  checkAdviceText.textContent = "체크를 많이 했더라도 실제 투자를 결정했다는 뜻은 아닙니다. 마지막에는 상품설명서와 공식 자료를 보고, 이해 안 되는 조건은 반드시 다시 물어봐야 합니다.";
+}
+
+checklistInputs.forEach((input) => {
+  input.addEventListener("change", updateChecklistAdvice);
+});
+
 document.querySelectorAll(".quiz-card").forEach((card) => {
   card.querySelectorAll("button").forEach((button) => {
     button.addEventListener("click", () => {
@@ -137,3 +167,4 @@ document.querySelector("#printBtn").addEventListener("click", () => {
 });
 
 updateSimulator();
+updateChecklistAdvice();

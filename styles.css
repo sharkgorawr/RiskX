@@ -175,6 +175,14 @@ summary {
   overflow-wrap: anywhere;
 }
 
+h3 small {
+  display: block;
+  margin-top: 3px;
+  color: var(--muted);
+  font-size: 0.78em;
+  font-weight: 800;
+}
+
 h1 {
   max-width: 760px;
   margin: 0;
@@ -270,7 +278,9 @@ h1 {
 .result-panel,
 .compare-board article,
 .risk-list article,
+.check-advice,
 .checklist label,
+.type-grid article,
 .term-grid article,
 .qa-list details,
 .quiz-card,
@@ -309,7 +319,9 @@ h1 {
 .scene-card p,
 .plain-box p,
 .risk-list p,
+.check-advice p,
 .term-grid p,
+.type-grid p,
 .qa-list p,
 .compare-board p {
   margin: 0;
@@ -352,6 +364,70 @@ h1 {
   border-left: 7px solid var(--yellow);
 }
 
+.type-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+@media (min-width: 761px) {
+  .type-grid article:nth-child(1) {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .type-grid article:nth-child(2) {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .type-grid article:nth-child(3) {
+    grid-column: 3;
+    grid-row: 1;
+  }
+
+  .type-grid article:nth-child(4) {
+    grid-column: 3;
+    grid-row: 2;
+  }
+
+  .type-grid article:nth-child(5) {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  .type-grid article:nth-child(6) {
+    grid-column: 2;
+    grid-row: 2;
+  }
+}
+
+.type-grid article {
+  padding: 16px;
+  border-top: 6px solid var(--green);
+}
+
+.type-grid article:nth-child(3),
+.type-grid article:nth-child(4) {
+  border-top-color: var(--red);
+}
+
+.type-grid article:nth-child(5),
+.type-grid article:nth-child(6) {
+  border-top-color: var(--blue);
+}
+
+.type-grid span {
+  display: inline-flex;
+  margin-bottom: 10px;
+  padding: 3px 8px;
+  background: #f3f3f3;
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 900;
+}
+
 .real-example {
   margin-top: 18px;
   padding: 18px;
@@ -369,7 +445,13 @@ h1 {
   margin-bottom: 14px;
 }
 
-.example-title span {
+.example-labels {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.example-labels span {
   flex: 0 0 auto;
   padding: 3px 8px;
   background: var(--red);
@@ -377,6 +459,11 @@ h1 {
   font-family: Consolas, "Courier New", monospace;
   font-size: 0.78rem;
   font-weight: 900;
+}
+
+.example-labels span + span {
+  background: var(--ink);
+  color: var(--yellow);
 }
 
 .example-title h3 {
@@ -430,6 +517,39 @@ h1 {
   grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
   gap: 20px;
   align-items: start;
+}
+
+.type-note {
+  padding: 12px;
+  border: 1px solid var(--line);
+  background: #fff8d9;
+}
+
+.type-note span {
+  display: inline-flex;
+  margin-bottom: 6px;
+  padding: 3px 8px;
+  background: var(--ink);
+  color: var(--yellow);
+  font-size: 0.78rem;
+  font-weight: 900;
+}
+
+.type-note p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.94rem;
+}
+
+.type-note.compact {
+  margin-bottom: 14px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.type-note.compact span {
+  margin-bottom: 0;
 }
 
 .control-panel,
@@ -505,7 +625,6 @@ input[type="range"] {
   left: var(--standard);
   width: 3px;
   background: var(--red);
-  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.82);
   transform: translateX(-50%);
 }
 
@@ -587,6 +706,27 @@ input[type="range"] {
 .risk-list article {
   padding: 16px;
   border-left: 5px solid var(--red);
+}
+
+.check-advice {
+  grid-column: 1 / -1;
+  padding: 18px;
+  border-left: 7px solid var(--green);
+  background: #f2fbf8;
+}
+
+.check-advice span {
+  display: inline-flex;
+  margin-bottom: 10px;
+  padding: 4px 9px;
+  background: var(--green);
+  color: var(--white);
+  font-size: 0.82rem;
+  font-weight: 900;
+}
+
+.check-advice h3 {
+  margin-top: 0;
 }
 
 .checklist {
@@ -705,10 +845,6 @@ button {
   color: var(--muted);
 }
 
-.verify-box {
-  margin-top: 18px;
-}
-
 .source-box a {
   color: var(--blue);
   font-weight: 800;
@@ -792,6 +928,7 @@ button {
   .example-flow,
   .compare-board,
   .risk-list,
+  .type-grid,
   .term-grid,
   .quiz-list,
   .rail-nav {
@@ -805,6 +942,15 @@ button {
   .chapter-num {
     width: 48px;
     height: 48px;
+  }
+
+  .example-title {
+    display: grid;
+    gap: 10px;
+  }
+
+  .example-title h3 {
+    text-align: left;
   }
 
   .control-panel,
@@ -921,6 +1067,8 @@ button {
   .plain-box p,
   .compare-board p,
   .risk-list p,
+  .check-advice p,
+  .type-grid p,
   .term-grid p,
   .qa-list p {
     color: #222;
@@ -969,7 +1117,9 @@ button {
   .result-panel,
   .compare-board article,
   .risk-list article,
+  .check-advice,
   .checklist label,
+  .type-grid article,
   .term-grid article,
   .qa-list details,
   .quiz-card,
@@ -1014,6 +1164,7 @@ button {
   .example-flow,
   .risk-check-layout,
   .risk-list,
+  .type-grid,
   .term-grid,
   .quiz-list {
     display: grid;
